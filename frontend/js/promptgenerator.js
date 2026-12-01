@@ -6,6 +6,19 @@ const textoPrompt = document.getElementById("textoPrompt");
 const botonCopiar = document.getElementById("copiarPrompt");
 const mensajePrompt = document.getElementById("mensajePrompt");
 
+const campoAsignatura = document.getElementById("asignatura");
+const botonGenerar = formulario.querySelector('button[type="submit"]');
+
+// Comprobar si se puede habilitar el botón
+function comprobarAsignatura() {
+    botonGenerar.disabled = campoAsignatura.value.trim() === "";
+}
+
+// Comprobar cada vez que cambia el contenido
+campoAsignatura.addEventListener("input", comprobarAsignatura);
+
+// Estado inicial del botón
+comprobarAsignatura();
 
 formulario.addEventListener("submit", evento => {
 
