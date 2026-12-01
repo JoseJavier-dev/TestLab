@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestLab</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>TestLab</h1>
+        <p>Tu biblioteca personal de exámenes</p>
+    </header>
+
+    <main>
+
+        <section class="introduccion">
+            <h2>Herramientas</h2>
+
+            <a href="markitdown.html">
+                Convertir PDF a Markdown
+            </a>
+
+            <a href="promptgenerator.html">
+                Generador de prompts
+            </a>
+        </section>
+
+
+<section class="biblioteca">
+
+    <div class="cabecera-biblioteca">
+        <h2>Mis exámenes</h2>
+        <button id="btnEditarBiblioteca">Editar biblioteca</button>
+    </div>
+
+    <div id="listaTests">
+        <!-- Exámenes cargados mediante JavaScript -->
+    </div>
+
+</section>
+
+
+        <section class="importar">
+            <h2>Importar examen JSON</h2>
+
+            <textarea
+                id="importjson"
+                placeholder="Pega aquí el JSON del examen..."
+            ></textarea>
+            <button id="btnImportar"> Añadir examen</button>
+         
+
+            <p id="mensajeImportacion"></p>
+        </section>
+
+    </main>
+
+</body>
+</html>

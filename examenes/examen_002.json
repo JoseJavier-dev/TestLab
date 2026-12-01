@@ -1,0 +1,62 @@
+{
+    "titulo": "Examen de ejemplo - Cultura general",
+    "asignatura": "Cultura general",
+    "preguntas": [
+        {
+            "id": 1,
+            "enunciado": "¿Qué elemento químico tiene el símbolo Fe?",
+            "opciones": [
+                "Flúor",
+                "Hierro",
+                "Fósforo",
+                "Francio"
+            ],
+            "respuestaCorrecta": 1,
+            "explicacion": "Fe procede del nombre latino ferrum, utilizado para denominar al hierro."
+        },
+        {
+            "id": 2,
+            "enunciado": "¿Cuál es la capital de Australia?",
+            "opciones": [
+                "Sídney",
+                "Melbourne",
+                "Canberra",
+                "Perth"
+            ],
+            "respuestaCorrecta": 2,
+            "explicacion": "Canberra es la capital de Australia y sede de su gobierno federal."
+        },
+        {
+            "id": 3,
+            "enunciado": "¿En qué año cayó el Muro de Berlín?",
+            "opciones": [
+                "1987",
+                "1989",
+                "1991",
+                "1993"
+            ],
+            "respuestaCorrecta": 1,
+            "explicacion": "El Muro de Berlín se abrió el 9 de noviembre de 1989."
+        },
+        {
+            "id": 4,
+            "enunciado": "La luz viaja más rápido en el vacío que en el agua.",
+            "opciones": [
+                "Verdadero",
+                "Falso"
+            ],
+            "respuestaCorrecta": 0,
+            "explicacion": "En el vacío la luz alcanza aproximadamente 300.000 km/s, mientras que en el agua viaja más lentamente."
+        },
+        {
+            "id": 5,
+            "enunciado": "El océano Atlántico es el océano más grande de la Tierra.",
+            "opciones": [
+                "Verdadero",
+                "Falso"
+            ],
+            "respuestaCorrecta": 1,
+            "explicacion": "El océano Pacífico es el más grande de la Tierra."
+        }
+    ]
+}

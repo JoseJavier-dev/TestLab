@@ -1,0 +1,19 @@
+{
+    "titulo": "Bases de datos - Tema 1",
+    "asignatura": "BBDD",
+    "preguntas": [
+        {
+            "id": 1,
+            "enunciado": "¿Qué significa SQL?",
+            "tipo": "test",
+            "opciones": [
+                "Structured Query Language",
+                "Simple Question Language",
+                "System Query Logic",
+                "Standard Quick Language"
+            ],
+            "respuestaCorrecta": 0,
+            "explicacion": "SQL significa Structured Query Language."
+        }
+    ]
+}

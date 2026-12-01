@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realizar examen - TestLab</title>
+    <link rel="stylesheet" href="css/es.css">
+    <script src="js/realizar.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>TestLab</h1>
+        <p>Realización de examen</p>
+    </header>
+
+    <main>
+        <section class="examen">
+
+            <a href="index.html">Volver a la biblioteca</a>
+
+            <h2 id="tituloExamen">Cargando examen...</h2>
+            <p id="asignaturaExamen"></p>
+
+            <div id="zonaExamen" hidden>
+
+                <p id="progreso"></p>
+
+                <section class="pregunta">
+                    <h3 id="enunciadoPregunta"></h3>
+                    <div id="opcionesPregunta"></div>
+                    <p id="explicacion"></p>
+                </section>
+
+                <nav class="navegacion">
+                    <button id="anterior">Anterior</button>
+                    <button id="siguiente">Siguiente</button>
+                </nav>
+
+                <section class="navegacion-preguntas">
+                    <h3>Preguntas</h3>
+                    <div id="cuadriculaPreguntas"></div>
+                </section>
+
+                <button id="finalizar">Finalizar examen</button>
+
+            </div>
+
+            <section id="resultadoFinal" hidden>
+                <h2>Resultado del examen</h2>
+                <p id="resumenResultado"></p>
+                <button id="volverBiblioteca">Volver a la biblioteca</button>
+            </section>
+
+        </section>
+    </main>
+
+</body>
+</html>
