@@ -5,17 +5,29 @@ const campoJSON = document.getElementById("importjson");
 const mensajeImportacion = document.getElementById("mensajeImportacion");
 
 let modoEdicion = false;
+let modoBorrado = false;
 
 const btnEditarBiblioteca = document.getElementById("btnEditarBiblioteca");
+const btnBorrarBiblioteca = document.getElementById("btnBorrarBiblioteca");
+
+function actualizarBotonesModo() {
+    btnEditarBiblioteca.textContent = modoEdicion ? "Terminar edición" : "Editar";
+    btnBorrarBiblioteca.textContent = modoBorrado ? "Terminar borrado" : "Borrar";
+}
 
 btnEditarBiblioteca.addEventListener("click", () => {
-
     modoEdicion = !modoEdicion;
+    if (modoEdicion) modoBorrado = false;   // los dos modos son excluyentes
 
-    btnEditarBiblioteca.textContent = modoEdicion
-        ? "Terminar edición"
-        : "Editar biblioteca";
+    actualizarBotonesModo();
+    cargarExamenes();
+});
 
+btnBorrarBiblioteca.addEventListener("click", () => {
+    modoBorrado = !modoBorrado;
+    if (modoBorrado) modoEdicion = false;
+
+    actualizarBotonesModo();
     cargarExamenes();
 });
 // Cargar los exámenes guardados
@@ -40,9 +52,8 @@ async function cargarExamenes() {
             const tarjeta = document.createElement("article");
             tarjeta.classList.add("tarjeta-examen");
 
-            tarjeta.addEventListener("click", () => {
-
-    if (modoEdicion) {
+tarjeta.addEventListener("click", () => {
+    if (modoEdicion || modoBorrado) {
         return;
     }
 
@@ -67,7 +78,7 @@ const botonEliminar = document.createElement("button");
 
 botonEliminar.textContent = "Eliminar";
 botonEliminar.classList.add("boton-eliminar");
-
+botonEliminar.hidden = !modoBorrado;
 botonEliminar.addEventListener("click", async (evento) => {
 
     // Evitar que el clic abra el examen

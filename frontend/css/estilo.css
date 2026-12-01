@@ -1,7 +1,14 @@
 * {
     box-sizing: border-box;
 }
+[hidden] {
+    display: none !important;
+}
 
+.acciones-biblioteca {
+    display: flex;
+    gap: 10px;
+}
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -10,7 +17,7 @@ body {
 }
 
 header {
-    padding: 25px;
+    padding: 5px;
     background-color: #222;
     color: white;
 }
