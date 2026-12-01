@@ -24,8 +24,19 @@ const botonSiguiente = document.getElementById("siguiente");
 const botonFinalizar = document.getElementById("finalizar");
 
 const resultadoFinal = document.getElementById("resultadoFinal");
-const resumenResultado = document.getElementById("resumenResultado");
+const notaFinal = document.getElementById("notaFinal");
+const detalleNota = document.getElementById("detalleNota");
+const numCorrectas = document.getElementById("numCorrectas");
+const numIncorrectas = document.getElementById("numIncorrectas");
+const numSinResponder = document.getElementById("numSinResponder");
+const numTotal = document.getElementById("numTotal");
+const inputPenIncorrectas = document.getElementById("penalizacionIncorrectas");
+const inputPenSinResponder = document.getElementById("penalizacionSinResponder");
 const botonVolver = document.getElementById("volverBiblioteca");
+const checkModoPuntosNota = document.getElementById("modoPuntosNota");
+const ayudaPenalizacion = document.getElementById("ayudaPenalizacion");
+
+let resumen = { correctas: 0, incorrectas: 0, sinResponder: 0, total: 0 };
 
 
 // Cargar el examen seleccionado
@@ -205,33 +216,78 @@ botonSiguiente.addEventListener("click", () => {
 });
 
 
-// Finalizar y calcular el resultado
+// Recalcular la nota con los descuentos introducidos
+function actualizarNota() {
+
+    const enPuntosNota = checkModoPuntosNota.checked;
+
+    const penIncorrectas = Math.max(0, parseFloat(inputPenIncorrectas.value) || 0);
+    const penSinResponder = Math.max(0, parseFloat(inputPenSinResponder.value) || 0);
+
+    const descuento = resumen.incorrectas * penIncorrectas
+        + resumen.sinResponder * penSinResponder;
+
+    let nota;
+
+    if (enPuntosNota) {
+        // El descuento se resta directamente de la nota sobre 10
+        nota = (resumen.correctas / resumen.total) * 10 - descuento;
+
+        ayudaPenalizacion.textContent =
+            "Modo puntos de nota: cada fallo resta ese valor a la nota sobre 10 " +
+            "(1 = un punto de nota, 0.25 = un cuarto de punto).";
+
+        detalleNota.textContent =
+            `${descuento.toFixed(2)} puntos de nota descontados`;
+
+    } else {
+        // El descuento se resta de las preguntas acertadas
+        const puntos = resumen.correctas - descuento;
+        nota = (puntos / resumen.total) * 10;
+
+        ayudaPenalizacion.textContent =
+            "Modo fracción de pregunta: 1 = descuenta una pregunta entera, " +
+            "0.25 = un cuarto de pregunta.";
+
+        detalleNota.textContent =
+            `${puntos.toFixed(2)} puntos de ${resumen.total}`;
+    }
+
+    nota = Math.min(10, Math.max(0, nota));
+
+    notaFinal.textContent = nota.toFixed(2);
+}
+
+inputPenIncorrectas.addEventListener("input", actualizarNota);
+inputPenSinResponder.addEventListener("input", actualizarNota);
+checkModoPuntosNota.addEventListener("change", actualizarNota);
+// Finalizar y mostrar el resultado
 botonFinalizar.addEventListener("click", () => {
 
     const correctas = respuestas.filter((respuesta, indice) =>
         respuesta === examenActual.preguntas[indice].respuestaCorrecta
     ).length;
 
-    const incorrectas = respuestas.filter((respuesta, indice) =>
-        respuesta !== null &&
-        respuesta !== examenActual.preguntas[indice].respuestaCorrecta
-    ).length;
-
     const sinResponder = respuestas.filter(
         respuesta => respuesta === null
     ).length;
 
+    resumen = {
+        correctas,
+        incorrectas: respuestas.length - correctas - sinResponder,
+        sinResponder,
+        total: respuestas.length
+    };
+
+    numCorrectas.textContent = resumen.correctas;
+    numIncorrectas.textContent = resumen.incorrectas;
+    numSinResponder.textContent = resumen.sinResponder;
+    numTotal.textContent = resumen.total;
+
     zonaExamen.hidden = true;
     resultadoFinal.hidden = false;
 
-const nota = (correctas / respuestas.length) * 10;
-
-resumenResultado.textContent =
-    `Correctas: ${correctas} | ` +
-    `Incorrectas: ${incorrectas} | ` +
-    `Sin responder: ${sinResponder} | ` +
-    `Total: ${respuestas.length} | ` +
-    `Nota: ${nota.toFixed(2)} / 10`;
+    actualizarNota();
 });
 
 
