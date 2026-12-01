@@ -15,41 +15,35 @@ formulario.addEventListener("submit", evento => {
     const asignatura = document.getElementById("asignatura").value.trim();
     const tema = document.getElementById("tema").value.trim();
     const cantidad = Number(document.getElementById("cantidad").value);
-    const nivel = document.getElementById("nivel").value;
 
-    const incluirExplicaciones =
-        document.getElementById("incluirExplicaciones").checked;
-
-    if (!asignatura || !tema || !Number.isInteger(cantidad) ||
+    if (!asignatura || !Number.isInteger(cantidad) ||
         cantidad < 1 || cantidad > 100) {
 
         alert("Comprueba los datos introducidos.");
         return;
     }
 
+    // Si el tema está vacío, se asume que el contenido ya se envió antes
+    const contenido = tema || "El markdown que mandé antes.";
+
     // Construir el prompt
     const prompt = `
-Quiero que actúes como un profesor especializado en la asignatura "${asignatura}".
-
 Genera un examen tipo test siguiendo estas instrucciones:
 
 CONTENIDO:
-${tema}
+${contenido}
 
 CARACTERÍSTICAS:
 - Número de preguntas: ${cantidad}.
-- Nivel de dificultad: ${nivel}.
+- La respuesta correcta no siempre será la más larga.
 - Cada pregunta tendrá exactamente 4 opciones.
 - Solo habrá una respuesta correcta por pregunta.
 - Las preguntas deben ser claras y no ambiguas.
-- Evita repetir preguntas o evaluar exactamente el mismo concepto varias veces.
 - Las opciones incorrectas deben ser plausibles.
 - Distribuye las respuestas correctas entre las distintas posiciones.
 
 EXPLICACIONES:
-${incluirExplicaciones
-    ? "- Incluye una explicación breve de por qué la respuesta correcta lo es."
-    : '- El campo "explicacion" debe ser una cadena vacía.'}
+- Incluye una explicación breve de por qué la respuesta correcta lo es.
 
 FORMATO DE RESPUESTA:
 
@@ -72,20 +66,16 @@ Utiliza exactamente esta estructura:
                 "Opción D"
             ],
             "respuestaCorrecta": 0,
-            "explicacion": "Explicación de la respuesta"
+            "explicacion": "Explicación corta de la respuesta"
         }
     ]
 }
 
 REGLAS DEL JSON:
-- El título debe describir el contenido del examen.
-- La asignatura debe ser exactamente "${asignatura}".
 - Debe haber exactamente ${cantidad} preguntas.
 - Los identificadores deben ser enteros únicos y consecutivos desde 1.
-- "respuestaCorrecta" debe ser un índice numérico desde 0 hasta 3.
-- "explicacion" siempre debe existir y ser un texto.
+- "respuestaCorrecta" debe ser un índice numérico de 0 a 3.
 - No añadas propiedades adicionales.
-- Asegúrate de que el JSON pueda importarse directamente en TestLab.
 `.trim();
 
     textoPrompt.value = prompt;
@@ -112,3 +102,42 @@ botonCopiar.addEventListener("click", async () => {
     }
 
 });
+// Autocompletar la asignatura con las que ya existen en la biblioteca
+async function cargarAsignaturas() {
+
+    const lista = document.getElementById("listaAsignaturas");
+
+    try {
+        const respuesta = await fetch("/api/examenes");
+
+        if (!respuesta.ok) {
+            return;
+        }
+
+        const examenes = await respuesta.json();
+
+        // Asignaturas únicas (sin distinguir mayúsculas), ordenadas alfabéticamente
+        const unicas = new Map();
+
+        examenes.forEach(examen => {
+            const nombre = (examen.asignatura || "").trim();
+
+            if (nombre && !unicas.has(nombre.toLowerCase())) {
+                unicas.set(nombre.toLowerCase(), nombre);
+            }
+        });
+
+        [...unicas.values()]
+            .sort((a, b) => a.localeCompare(b, "es"))
+            .forEach(nombre => {
+                const opcion = document.createElement("option");
+                opcion.value = nombre;
+                lista.appendChild(opcion);
+            });
+
+    } catch (error) {
+        console.error("No se pudieron cargar las asignaturas:", error);
+    }
+}
+
+cargarAsignaturas();
