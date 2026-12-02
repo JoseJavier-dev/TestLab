@@ -705,3 +705,17 @@ button[type="submit"]:disabled {
     outline: 3px solid #93c5fd;
     outline-offset: 3px;
 }
+/* Tras responder: la correcta (y la incorrecta elegida) mantienen su color */
+.opcion:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.opcion:disabled:not(.correcta):not(.incorrecta) {
+    opacity: 0.55;
+}
+
+.opcion.correcta:disabled,
+.opcion.incorrecta:disabled {
+    color: #222;
+}

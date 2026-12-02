@@ -5,22 +5,37 @@ from pathlib import Path
 import json
 import re
 from fastapi import Body, HTTPException
-import tempfile
+import time
+
+
 
 from fastapi import UploadFile, File
 import pymupdf
 app = FastAPI(title="TestLab")
 
-# Rutas del proyecto
-BASE_DIR = Path(__file__).parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend"
+import sys
+from pathlib import Path
+
+# Detectar si TestLab se ejecuta como .exe o desde Python
+if getattr(sys, "frozen", False):
+    # Carpeta donde está TestLab.exe
+    BASE_DIR = Path(sys.executable).resolve().parent
+
+    # Carpeta donde PyInstaller ha incluido el frontend
+    FRONTEND_DIR = Path(sys._MEIPASS) / "frontend"
+
+else:
+    # Ejecución normal durante el desarrollo
+    BASE_DIR = Path(__file__).resolve().parent.parent
+    FRONTEND_DIR = BASE_DIR / "frontend"
+
+# Carpetas externas y modificables
 EXAMENES_DIR = BASE_DIR / "examenes"
+DOCUMENTOS_DIR = BASE_DIR / "documentos"
 
-
-# Crear carpeta de exámenes si no existe
 EXAMENES_DIR.mkdir(exist_ok=True)
-
-
+DOCUMENTOS_DIR.mkdir(exist_ok=True)
+ 
 def obtener_titulos():
     """Devuelve los títulos de todos los exámenes guardados."""
     titulos = []
@@ -82,6 +97,10 @@ def obtener_nombre_archivo():
 
         numero += 1
 
+@app.post("/api/ping")
+def recibir_ping():
+    app.state.ultima_actividad = time.monotonic()
+    return {"ok": True}
 # API: obtener lista de exámenes
  
 
