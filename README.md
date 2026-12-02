@@ -31,6 +31,21 @@ TestLab separa el proceso en pasos baratos y reutilizables:
 
 ---
 
+## Descarga (Windows)
+
+No necesitas instalar Python ni clonar nada.
+
+1. Ve a [**Releases**](../../releases/latest) y descarga `TestLab.rar`.
+2. Descomprímelo y abre `TestLab.exe`.
+3. Haz doble clic. Se abrirá el navegador con TestLab en `http://127.0.0.1:8000`.
+4. Si cierras la pestaña y pasa 1 minuto, el servidor se cierra solo.
+
+Tus exámenes se guardan en una carpeta `examenes/` que se crea junto al `.exe`. Si quieres hacer una copia de seguridad o moverlos a otro equipo, basta con copiar esa carpeta.
+
+> **Aviso de Windows:** como el ejecutable no está firmado, SmartScreen puede mostrar "Windows protegió su PC". Pulsa **Más información** y después **Ejecutar de todas formas**. Algunos antivirus también pueden marcar falsos positivos en ejecutables creados con PyInstaller; el código completo está en este repositorio para que lo revises.
+
+---
+
 ## Funcionalidades
 
 ### Biblioteca de exámenes
@@ -109,86 +124,6 @@ TestLab separa el proceso en pasos baratos y reutilizables:
 - `explicacion`: texto opcional; puede ir vacío.
 
 ---
-
-## Descarga (Windows)
-
-No necesitas instalar Python ni clonar nada.
-
-1. Ve a [**Releases**](../../releases/latest) y descarga `TestLab.rar`.
-2. Descomprímelo y abre `TestLab.exe`.
-3. Haz doble clic. Se abrirá el navegador con TestLab en `http://127.0.0.1:8000`.
-4. Si cierras la pestaña y pasa 1 minuto, el servidor se cierra solo.
-
-Tus exámenes se guardan en una carpeta `examenes/` que se crea junto al `.exe`. Si quieres hacer una copia de seguridad o moverlos a otro equipo, basta con copiar esa carpeta.
-
-> **Aviso de Windows:** como el ejecutable no está firmado, SmartScreen puede mostrar "Windows protegió su PC". Pulsa **Más información** y después **Ejecutar de todas formas**. Algunos antivirus también pueden marcar falsos positivos en ejecutables creados con PyInstaller; el código completo está en este repositorio para que lo revises.
-
----
-
-## Ejecutar desde el código (desarrolladores)
-
-### Requisitos
-- Python 3.10 o superior
-
-### Pasos
-
-```bash
-# 1. Clona el repositorio
-git clone <url-del-repositorio>
-cd TestMaker
-
-# 2. Crea y activa un entorno virtual
-python -m venv .venv
-
-# Windows (PowerShell)
-.venv\Scripts\Activate.ps1
-# Linux / macOS
-source .venv/bin/activate
-
-# 3. Instala las dependencias
-pip install fastapi uvicorn python-multipart pymupdf
-
-# 4. Arranca el servidor desde la carpeta backend
-cd backend
-uvicorn main:app --reload
-```
-
-Abre **http://127.0.0.1:8000** en el navegador.
-
----
-
-## Estructura del proyecto
-
-```
-TestMaker/
-├── backend/
-│   ├── main.py              # API FastAPI y servidor de archivos estáticos
-│   └── launcher.py          # Arranca el servidor y abre el navegador (ejecutable)
-├── frontend/
-│   ├── index.html           # Biblioteca e importación
-│   ├── realizar.html        # Realizar examen y resultados
-│   ├── promptgenerator.html # Generador de prompts
-│   ├── markitdown.html      # Conversor PDF a Markdown
-│   ├── css/
-│   │   └── estilo.css
-│   └── js/
-│       ├── app.js
-│       ├── realizar.js
-│       ├── promptgenerator.js
-│       └── markitdown.js
-└── examenes/                # Tus exámenes (un .json por examen, se crea solo)
-```
-
-## API
-
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| `GET` | `/api/examenes` | Lista los exámenes guardados |
-| `POST` | `/api/examenes` | Valida e importa un examen |
-| `GET` | `/api/examenes/{archivo}` | Devuelve un examen completo |
-| `PUT` | `/api/examenes/{archivo}` | Edita título y asignatura |
-| `DELETE` | `/api/examenes/{archivo}` | Elimina un examen |
-| `POST` | `/api/convertir-pdf` | Convierte un PDF a Markdown |
 
 ## Tecnologías
 
