@@ -10,6 +10,20 @@ TestLab convierte tus apuntes en Markdown limpio, te prepara el prompt exacto pa
 
 ---
 
+## Pruébalo online
+
+**[Acceder a la demo de TestLab](https://josejavier-dev.github.io/TestLab/)**
+
+Puedes probar TestLab directamente desde el navegador, sin descargar ni instalar nada.
+
+*Nota: la demo utiliza el almacenamiento local del navegador. Los exámenes que importes no se sincronizan con la versión de escritorio.*
+
+---
+
+## Descargar TestLab
+
+Si quieres utilizar la aplicación completa en Windows, puedes descargarla desde [GitHub Releases](https://github.com/JoseJavier-dev/TestLab/releases).
+
 ## El problema
 
 Estudiar con exámenes generados por IA suele ser un caos:
