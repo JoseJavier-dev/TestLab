@@ -1,0 +1,721 @@
+* {
+    box-sizing: border-box;
+}
+[hidden] {
+    display: none !important;
+}
+
+.acciones-biblioteca {
+    display: flex;
+    gap: 10px;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #222;
+}
+
+header {
+    padding: 5px;
+    background-color: #222;
+    color: white;
+}
+
+main {
+    padding: 25px;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+a {
+    margin-right: 15px;
+}
+
+
+#importjson {
+    width: 100%;
+    height: 200px;
+
+    resize: none;
+
+    padding: 12px;
+    font-family: monospace;
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+/* Biblioteca de exámenes */
+
+#listaTests {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.tarjeta-examen {
+    padding: 18px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.tarjeta-examen h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.tarjeta-examen p {
+    margin: 6px 0;
+    color: #555;
+}
+.tarjeta-examen {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-examen:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Zona de realización del examen */
+
+.pregunta {
+    margin: 25px 0;
+}
+
+#opcionesPregunta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.opcion {
+    padding: 14px;
+    text-align: left;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+}
+
+.opcion:hover:not(:disabled) {
+    background: #eeeeee;
+}
+
+.opcion:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.opcion.correcta,
+.numero-pregunta.correcta {
+    background: #b9e8c4;
+    border-color: #319653;
+}
+
+.opcion.incorrecta,
+.numero-pregunta.incorrecta {
+    background: #f2bcbc;
+    border-color: #d34b4b;
+}
+
+#explicacion {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.navegacion {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+}
+
+.navegacion-preguntas {
+    margin: 30px 0;
+}
+
+#cuadriculaPreguntas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 8px;
+}
+
+.numero-pregunta {
+    min-height: 42px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.numero-pregunta.sin-responder {
+    background: #e0e0e0;
+}
+
+.numero-pregunta.activa {
+    outline: 3px solid #333;
+    outline-offset: 2px;
+}
+
+.numero-pregunta.correcta,
+.numero-pregunta.incorrecta {
+    color: #222;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#resultadoFinal {
+    margin-top: 30px;
+}
+
+.boton-eliminar {
+    margin-top: 12px;
+    padding: 8px 14px;
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.boton-eliminar:hover {
+    background-color: #b52b27;
+}
+
+
+.cabecera-biblioteca {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cabecera-biblioteca h2 {
+    margin: 0;
+}
+
+.campos-edicion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.campos-edicion input {
+    width: 100%;
+    padding: 9px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.campos-edicion button {
+    padding: 9px;
+    cursor: pointer;
+}
+
+/* Generador de prompts */
+
+.generador form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.generador form label {
+    font-weight: bold;
+}
+
+.generador input[type="text"],
+.generador input[type="number"],
+.generador select,
+.generador textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.generador textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.generador form label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#resultadoPrompt {
+    margin-top: 30px;
+}
+
+#textoPrompt {
+    width: 100%;
+    min-height: 400px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: monospace;
+    resize: vertical;
+}
+
+/* Conversor PDF a Markdown */
+
+.conversor form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.conversor input[type="file"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#resultadoConversion {
+    margin-top: 30px;
+}
+
+#contenidoMarkdown {
+    width: 100%;
+    min-height: 450px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: monospace;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.acciones-markdown {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+/* Enlaces con apariencia de botón */
+a {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Efecto al pasar el ratón */
+a:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Al pulsar */
+a:active {
+    transform: translateY(0);
+}
+
+/* Accesibilidad con teclado */
+a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+/* Botón editar biblioteca */
+#btnEditarBiblioteca {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#btnEditarBiblioteca:hover {
+    background-color: #1d4ed8;
+}
+
+/* Botón borrar biblioteca */
+#btnBorrarBiblioteca {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#btnBorrarBiblioteca:hover {
+    background-color: #b91c1c;
+}
+
+button[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+button[type="submit"]:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+button[type="submit"]:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+#btnImportar {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btnImportar:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+#btnImportar:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+#btnImportar:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+#btnImportar:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+/* Pantalla de realizar examen: pregunta a la izquierda, cuadrícula a la derecha */
+
+.zona-examen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 30px;
+    align-items: start;
+}
+
+.columna-cuadricula {
+    position: sticky;
+    top: 20px;
+}
+
+.columna-cuadricula .navegacion-preguntas {
+    margin-top: 0;
+}
+
+.columna-cuadricula #finalizar {
+    width: 100%;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* Anterior y Siguiente juntos */
+.navegacion {
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.navegacion button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.navegacion button:disabled {
+    cursor: not-allowed;
+}
+
+/* En pantallas estrechas, la cuadrícula pasa debajo */
+@media (max-width: 800px) {
+    .zona-examen {
+        grid-template-columns: 1fr;
+    }
+
+    .columna-cuadricula {
+        position: static;
+    }
+}
+.columna-pregunta {
+    min-width: 0;
+}
+
+.columna-pregunta h3,
+.opcion,
+#explicacion {
+    overflow-wrap: anywhere;
+}
+
+.columna-cuadricula {
+    min-width: 0;
+}
+
+.pregunta .navegacion {
+    margin: 20px 0 0;
+}
+
+.pregunta h3 {
+    margin-top: 0;
+}
+
+/* Botones de navegación */
+#anterior,
+#siguiente {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#anterior:hover,
+#siguiente:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Botón deshabilitado */
+#anterior:disabled,
+#siguiente:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Botón finalizar */
+#finalizar {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#finalizar:hover {
+    background-color: #15803d;
+    transform: translateY(-2px);
+}
+
+#finalizar:active,
+#anterior:active,
+#siguiente:active {
+    transform: translateY(0);
+}
+/* Pantalla de resultados */
+
+.nota-final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 10px;
+    background: #222;
+    color: white;
+}
+
+.nota-etiqueta {
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.nota-valor {
+    font-size: 56px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.nota-detalle {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.estadistica {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.estadistica-valor {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.estadistica-etiqueta {
+    font-size: 14px;
+    color: #555;
+}
+
+.estadistica.correctas { background: #b9e8c4; border-color: #319653; }
+.estadistica.incorrectas { background: #f2bcbc; border-color: #d34b4b; }
+.estadistica.sin-responder { background: #e0e0e0; }
+
+.penalizaciones {
+    padding: 18px;
+    margin-bottom: 25px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.penalizaciones h3 {
+    margin-top: 0;
+}
+
+.campos-penalizacion {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.campos-penalizacion label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: bold;
+}
+
+.campos-penalizacion input {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.ayuda-penalizacion {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #666;
+}
+.cabecera-penalizacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.cabecera-penalizacion h3 {
+    margin: 0;
+}
+
+.modo-penalizacion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#volverBiblioteca {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#volverBiblioteca:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+#volverBiblioteca:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+#volverBiblioteca:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+/* Tras responder: la correcta (y la incorrecta elegida) mantienen su color */
+.opcion:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.opcion:disabled:not(.correcta):not(.incorrecta) {
+    opacity: 0.55;
+}
+
+.opcion.correcta:disabled,
+.opcion.incorrecta:disabled {
+    color: #222;
+}
