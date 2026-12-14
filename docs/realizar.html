@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realizar examen - TestLab</title>
+<link rel="stylesheet" href="css/estilo.css">
+ 
+</head>
+<body>
+
+    <header>
+        <h1>TestLab</h1>
+        <p>Realización de examen</p>
+    </header>
+
+    <main>
+        <section class="examen">
+
+            <a href="index.html">Volver a la biblioteca</a>
+
+            <h2 id="tituloExamen">Cargando examen...</h2>
+            <p id="asignaturaExamen"></p>
+
+<div id="zonaExamen" class="zona-examen" hidden>
+
+ <div class="columna-pregunta">
+
+    <p id="progreso"></p>
+
+    <section class="pregunta">
+        <h3 id="enunciadoPregunta"></h3>
+        <div id="opcionesPregunta"></div>
+
+        <nav class="navegacion">
+            <button id="anterior">Anterior</button>
+            <button id="siguiente">Siguiente</button>
+        </nav>
+
+        <p id="explicacion"></p>
+    </section>
+
+</div>
+
+    <aside class="columna-cuadricula">
+
+        <section class="navegacion-preguntas">
+            <h3>Preguntas</h3>
+            <div id="cuadriculaPreguntas"></div>
+        </section>
+
+        <button id="finalizar">Finalizar examen</button>
+
+    </aside>
+
+</div>
+
+    <section id="resultadoFinal" hidden>
+
+    <h2>Resultado del examen</h2>
+
+    <div class="nota-final">
+        <span class="nota-etiqueta">Nota final</span>
+        <span class="nota-valor"><span id="notaFinal">0.00</span> / 10</span>
+        <span id="detalleNota" class="nota-detalle"></span>
+    </div>
+
+    <div class="estadisticas">
+        <div class="estadistica correctas">
+            <span class="estadistica-valor" id="numCorrectas">0</span>
+            <span class="estadistica-etiqueta">Correctas</span>
+        </div>
+        <div class="estadistica incorrectas">
+            <span class="estadistica-valor" id="numIncorrectas">0</span>
+            <span class="estadistica-etiqueta">Incorrectas</span>
+        </div>
+        <div class="estadistica sin-responder">
+            <span class="estadistica-valor" id="numSinResponder">0</span>
+            <span class="estadistica-etiqueta">Sin responder</span>
+        </div>
+        <div class="estadistica total">
+            <span class="estadistica-valor" id="numTotal">0</span>
+            <span class="estadistica-etiqueta">Total</span>
+        </div>
+    </div>
+
+   <div class="penalizaciones">
+
+    <div class="cabecera-penalizacion">
+        <h3>Descontar puntos</h3>
+
+        <label class="modo-penalizacion" for="modoPuntosNota">
+            <input type="checkbox" id="modoPuntosNota">
+            Descontar en puntos de nota
+        </label>
+    </div>
+
+    <div class="campos-penalizacion">
+        <label for="penalizacionIncorrectas">
+            Por cada incorrecta
+            <input type="number" id="penalizacionIncorrectas"
+                   min="0" step="0.05" value="0">
+        </label>
+
+        <label for="penalizacionSinResponder">
+            Por cada sin responder
+            <input type="number" id="penalizacionSinResponder"
+                   min="0" step="0.05" value="0">
+        </label>
+    </div>
+
+    <p class="ayuda-penalizacion" id="ayudaPenalizacion"></p>
+
+</div>
+
+    <button id="volverBiblioteca">Volver a la biblioteca</button>
+
+</section>
+
+        </section>
+    </main>
+    <script src="js/almacenamiento.js"></script>
+<script src="js/realizar.js"></script>
+ </body>
+</html>

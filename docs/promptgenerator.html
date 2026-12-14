@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de prompts - TestLab</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+    <header>
+        <h1>TestLab</h1>
+        <p>Generador de prompts</p>
+    </header>
+
+    <main>
+        <section class="generador">
+
+            <a href="index.html">Volver a la biblioteca</a>
+
+            <h2>Crear un prompt de examen</h2>
+
+           <form id="formularioPrompt">
+
+ <label for="asignatura">Asignatura</label>
+<input
+    type="text"
+    id="asignatura"
+    list="listaAsignaturas"
+    placeholder="Ej. Bases de Datos"
+    autocomplete="off"
+    required
+>
+<datalist id="listaAsignaturas"></datalist>
+
+    <label for="tema">Tema o contenido (opcional)</label>
+    <textarea
+        id="tema"
+        placeholder="El markdown que ya mandé."
+    ></textarea>
+
+    <label for="cantidad">Número de preguntas</label>
+    <input
+        type="number"
+        id="cantidad"
+        min="1"
+        max="100"
+        value="20"
+        required
+    >
+
+    <button type="submit">Generar prompt</button>
+
+</form>
+
+            <section id="resultadoPrompt" hidden>
+
+                <h3>Prompt generado</h3>
+
+                <textarea id="textoPrompt" readonly></textarea>
+
+                <button id="copiarPrompt">Copiar prompt</button>
+
+                <p id="mensajePrompt"></p>
+
+            </section>
+
+        </section>
+    </main>
+    <script src="js/almacenamiento.js"></script>
+<script src="js/promptgenerator.js"></script>
+</body>
+</html>

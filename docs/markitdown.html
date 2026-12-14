@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF a Markdown - TestLab</title>
+    <link rel="stylesheet" href="css/estilo.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="js/markitdown.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>TestLab</h1>
+        <p>Conversor de PDF a Markdown</p>
+    </header>
+
+    <main>
+        <section class="conversor">
+
+            <a href="index.html">Volver a la biblioteca</a>
+
+            <h2>Convertir PDF a Markdown</h2>
+
+            <p>
+                Selecciona un documento PDF para extraer su contenido
+                y convertirlo a Markdown.
+            </p>
+
+            <form id="formularioConversion">
+
+                <label for="archivoPDF">Seleccionar documento PDF</label>
+
+                <input
+                    type="file"
+                    id="archivoPDF"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <button type="submit" id="btnConvertir">
+                    Convertir a Markdown
+                </button>
+
+            </form>
+
+            <p id="mensajeConversion"></p>
+
+            <section id="resultadoConversion" hidden>
+
+                <h3>Resultado de la conversión</h3>
+
+                <textarea
+                    id="contenidoMarkdown"
+                    readonly
+                    placeholder="Aquí aparecerá el Markdown..."
+                ></textarea>
+
+                <div class="acciones-markdown">
+                    <button id="btnCopiarMarkdown">
+                        Copiar Markdown
+                    </button>
+
+                    <button id="btnDescargarMarkdown">
+                        Descargar .md
+                    </button>
+                </div>
+
+            </section>
+
+        </section>
+    </main>
+</body>
+</html>
