@@ -47,6 +47,7 @@ CONTENIDO:
 ${contenido}
 
 CARACTERÍSTICAS:
+- En una burbuja de código para ser copiado en un click.      
 - Número de preguntas: ${cantidad}.
 - La respuesta correcta no siempre será la más larga.
 - Cada pregunta tendrá exactamente 4 opciones.
