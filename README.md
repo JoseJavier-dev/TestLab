@@ -16,7 +16,7 @@ TestLab convierte tus apuntes en Markdown limpio, te prepara el prompt exacto pa
 
 Puedes probar TestLab directamente desde el navegador, sin descargar ni instalar nada.
 
-*Nota: la demo utiliza el almacenamiento local del navegador. Los exámenes que importes no se sincronizan con la versión de escritorio.*
+*Nota: la demo guarda los exámenes en el almacenamiento local del navegador (`localStorage`). Los datos permanecen guardados entre visitas, pero pueden perderse si borras los datos de navegación, utilizas el modo incógnito o el navegador elimina el almacenamiento. Los exámenes importados en la demo no se sincronizan con la versión de escritorio. Se recomienda descargar la versión de escritorio si quieres conservar tu biblioteca de exámenes.*
 
 ---
 
